@@ -49,6 +49,17 @@ Sag am Anfang einfach, dass es ein Kurzfilm wird. Dann ändert sich das hier:
 
 Alles dazu steht in [references/kurzfilm.md](plugins/no0bz-video-workflow/skills/no0bz-video-workflow/references/kurzfilm.md).
 
+## Lernmodus für neue Ansätze
+
+Du willst etwas ausprobieren, das der Skill noch nicht kennt? Sag am Anfang „Lernmodus“ und beschreibe deine Idee. Das geht bei Musikvideos und Kurzfilmen.
+
+- Ihr legt fest, welche Regeln des Skills dein Ansatz bricht. Nur die werden gelockert.
+- Claude hält jeden Versuch in `LERNLOG.md` fest: Erwartung, Ergebnis, Beleg und dein Urteil.
+- Was gescheitert ist, schlägt Claude nicht noch einmal vor.
+- Am Ende entscheidest du, welche Lehren in den Skill kommen. Von allein ändert er sich nicht.
+
+Alles dazu steht in [references/lernmodus.md](plugins/no0bz-video-workflow/skills/no0bz-video-workflow/references/lernmodus.md).
+
 ## Wer macht was?
 
 | | Claude | Du |
@@ -126,8 +137,8 @@ plugins/no0bz-video-workflow/
   skills/no0bz-video-workflow/
     SKILL.md                               der Skill
     references/                            Vorlagen für die Bildprompt-Dokumente (Figur, Prop, Set, Startbild),
-                                           Kurzfilm, Set-Layout, Postproduktion, Checkliste, Sichtungsseite, Beispiele
-    scripts/                               Werkzeuge für alle Phasen, Projektvorlagen in vorlagen/ und vorlagen_kurzfilm/
+                                           Kurzfilm, Lernmodus, Set-Layout, Postproduktion, Checkliste, Sichtungsseite, Beispiele
+    scripts/                               Werkzeuge für alle Phasen, Projektvorlagen in vorlagen/, vorlagen_kurzfilm/ und vorlagen_lernmodus/
 tools/build_zip.py                         baut das ZIP für claude.ai
 tools/test_skill.py                        testet alle Skripte an einem erfundenen Musikvideo
 tools/test_kurzfilm.py                     dasselbe für einen Kurzfilm ohne Song, mit --whisper auch die Dialog-Prüfung
@@ -152,6 +163,7 @@ tools/test_kurzfilm.py                     dasselbe für einen Kurzfilm ohne Son
 - Render-Protokoll aus den Metadaten der Clips
 - Anleitung für DaVinci Resolve, Messung der Exportdatei, Checkliste vor dem Veröffentlichen, Lizenzfelder
 - Kurzfilm-Modus mit Drehbuch, Dialog, Stimmproben, Dialog-Prüfung und Tonplan
+- Lernmodus für neue Ansätze, mit Lernlog und Geltungsbereich je Lehre
 - Entfernt: die Prompt-Bauer mit den Daten aus „The Lonely Banjo Man“. Sie stehen noch unter dem Tag v1.1.0.
 
 Ein laufendes Projekt mit den alten Skripten arbeitet unverändert weiter, denn die Skripte liegen als Kopie im Projekt.

@@ -80,12 +80,12 @@ def main():
     t.P = P = Path(args[0]).resolve() if args else Path(tempfile.mkdtemp()) / "film"
     assert not P.exists(), f"{P} gibt es schon"
 
-    lauf("projekt_anlegen.py", P, "Die Suppe", "--kurzfilm", ordner=SKRIPTE)
+    lauf("projekt_anlegen.py", P, "Die Suppe", "--kurzfilm", "--lernmodus", ordner=SKRIPTE)
     assert not (P / "Song").exists() and not (P / "Timeline").exists() and (P / "Ton/TONPLAN.md").exists() and (P / "Konzepte/GESCHICHTE.md").exists() and (P / "_tools/references/kurzfilm.md").exists()
     assert (P / "Storyboard/shots.json").exists() and (P / "Drehbuch/PILOT.md").exists()
     lauf("projekt_anlegen.py", P, "Die Suppe", "--kurzfilm", ordner=SKRIPTE, soll=1)
     k = js("projekt.json")
-    assert k["art"] == "kurzfilm" and k["sprechen"]["wort_s"] == .28
+    assert k["art"] == "kurzfilm" and k["lernmodus"] is True and (P / "LERNLOG.md").exists() and (P / "_tools/references/lernmodus.md").exists() and k["sprechen"]["wort_s"] == .28
     k["figuren"] = {"LISA": {"beschreibung": t.LISA, "bilder": ["LISA_portrait"], "mund_offen": "LISA_mund", "mund_art": "klappmaul"},
                     "OTTO": {"beschreibung": "a tall wooden puppet with a green coat", "bilder": ["OTTO_portrait"]}}
     k["writer"] = {"url": writer(), "modell": "ollama::test", "thinking": False}

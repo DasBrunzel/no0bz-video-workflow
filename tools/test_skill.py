@@ -143,6 +143,13 @@ def main():
     assert json.loads(vorher)["clip"]["fps"] == 48
     lauf("projekt_anlegen.py", fp, "Kino", "--fps", 48, ordner=SKRIPTE, soll=1)
     lauf("projekt_anlegen.py", fp, "Kino", "--fps", 30, ordner=SKRIPTE, soll=1)
+    # Lernmodus nachträglich: Lernlog kommt dazu, projekt.json bleibt, ein vorhandenes Lernlog auch
+    assert not (fp / "LERNLOG.md").exists() and json.loads(vorher)["lernmodus"] is False
+    assert "auf true setzen" in lauf("projekt_anlegen.py", fp, "Kino", "--lernmodus", ordner=SKRIPTE)
+    assert "Gilt für:" in (fp / "LERNLOG.md").read_text(encoding="utf-8") and json.loads((fp / "projekt.json").read_text(encoding="utf-8"))["lernmodus"] is False
+    (fp / "LERNLOG.md").write_text("mein Stand", encoding="utf-8")
+    lauf("projekt_anlegen.py", fp, "Kino", "--lernmodus", ordner=SKRIPTE)
+    assert (fp / "LERNLOG.md").read_text(encoding="utf-8") == "mein Stand"
     shutil.rmtree(fp)
     song()
     k = js("projekt.json")

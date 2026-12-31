@@ -9,6 +9,8 @@ In die `CLAUDE.md` jedes Projekts gehört die Zeile „Skill: no0bz-video-workfl
 
 **Zwei Arten:** Musikvideo und Kurzfilm. Dieser Text beschreibt das Musikvideo. **Beim Kurzfilm zuerst `references/kurzfilm.md` lesen**: Dort steht, welche Phasen anders laufen. Alles andere gilt für beide. Der Kurzfilm-Modus ist neu und noch mit keinem echten Film durchgespielt, das dem Nutzer am Anfang sagen.
 
+**Lernmodus:** Will der Nutzer einen neuen Ansatz testen oder steht in `projekt.json` `"lernmodus": true`, zuerst `references/lernmodus.md` und das `LERNLOG.md` des Projekts lesen. Siehe Abschnitt „Lernmodus“.
+
 Abgeleitet aus zwei Beispielprojekten: einem deutschen Pop-Song (zwei Sänger-Figuren, Tierschutz-Story) und „The Lonely Banjo Man“ (Swamp-Tech-House, Filzpuppe). Der Ablauf gilt für jede Musikrichtung und jede Figurenart. Was je Projekt anders ist, wird am Anfang in Schritt 0 festgelegt und in `CLAUDE.md` des Projekts notiert. Die Skripte in `scripts/` sind fertige Werkzeuge ohne Projektdaten (Übersicht: `scripts/README.md`). Alles, was zum Projekt gehört, steht in `projekt.json` und wenigen JSON-Dateien. Skripte nicht umschreiben, sondern die Daten pflegen.
 
 ## Reihenfolge
@@ -64,14 +66,25 @@ Vor allem anderen mit dem Nutzer klären und in `projekt.json` und `CLAUDE.md` e
 
 Alle Werte stehen maschinenlesbar in **`projekt.json`** (Song, Raster, Clip, Figuren, Stil, Ordner, Prompt Writer). In `CLAUDE.md` steht nur, warum sie so sind.
 
+## Lernmodus
+
+Für neue Ansätze, bei Musikvideo und Kurzfilm. Einschalten mit `--lernmodus` beim Anlegen oder später in `projekt.json`. Vollständige Anleitung: `references/lernmodus.md`.
+
+- **Regeln lockern:** Nur die Regeln, die der Nutzer für seinen Ansatz einzeln freigibt. Nichts erfinden, nichts löschen, nichts veröffentlichen ohne Okay und die Freigaben des Nutzers gelten immer.
+- **Mitschreiben:** Jeder Versuch kommt unaufgefordert ins `LERNLOG.md`: vorher die Erwartung, danach Ergebnis, Beleg und Urteil des Nutzers. Auch gescheiterte Versuche.
+- **Nachlesen:** Vor jedem Schritt den Kurzstand lesen. Nichts noch einmal vorschlagen, was dort als gescheitert steht.
+- **Einordnen:** Lag es am Ansatz, am Ablauf des Skills oder am Modell? Gilt es für beide, nur Kurzfilm oder nur Musikvideo?
+- **Auswerten:** Am Ende Lehren vorschlagen. Der Nutzer entscheidet, was in den Skill kommt. Einmal Beobachtetes wird so gekennzeichnet und keine Regel.
+
 ## Projektstruktur
 
-`python scripts/projekt_anlegen.py <Ordner> "<Titel>" [--fps 24|48] [--kurzfilm]` legt alles an und überschreibt nichts.
+`python scripts/projekt_anlegen.py <Ordner> "<Titel>" [--fps 24|48] [--kurzfilm] [--lernmodus]` legt alles an und überschreibt nichts.
 
 ```
 projekt.json              alle Projektdaten für die Skripte
 CLAUDE.md                 Regeln, Entscheidungen, Pipeline, Stand
 WEBSITE-DOKU.md           Logbuch, Entscheidungen, Probleme, Zwischenstände
+LERNLOG.md                nur im Lernmodus: Versuche, Urteile, Lehren für den Skill
 Song/                     Mix, Stems, Lyrics, gemini-hoereindruck.md
 Timeline/                 sektionen.json (von Hand), daraus Zeitleiste (md, json, svg), pegel.json, gesang.json
 Konzepte/                 KONZEPTE.md + Konzept-N_Name/testshots/
@@ -290,9 +303,9 @@ Vollständige Erklärung (Felder, Prompt-Block, Regeln): `references/bildprompt-
 **Anlegen:** `scripts/bildprompts.py neu <id> …`, Ablage in `Bildprompts/{figuren,props,sets,startbilder}/`, Dateiname = `id` + `.md`. Figurnamen vorher in `projekt.json` festlegen, die Bilddateien beginnen mit diesem Namen (`LISA_portrait.png`).
 
 ## Start eines neuen Projekts
-0. Fragen: Musikvideo oder Kurzfilm? Beim Kurzfilm statt Song und Höreindruck nach der Geschichte fragen.
+0. Fragen: Musikvideo oder Kurzfilm? Beim Kurzfilm statt Song und Höreindruck nach der Geschichte fragen. Will der Nutzer etwas Neues ausprobieren, den Lernmodus anbieten.
 1. Bestand aufnehmen (Song, Stems, Lyrics, Figurenbilder) und fragen, was fehlt. Den Nutzer um den Gemini-Höreindruck bitten (Prompt in Phase 1a).
-2. `projekt_anlegen.py` ausführen (Kurzfilm: mit `--kurzfilm`), Dateien einsortieren.
+2. `projekt_anlegen.py` ausführen (Kurzfilm: mit `--kurzfilm`, neuer Ansatz: mit `--lernmodus`), Dateien einsortieren.
 3. Schritt 0 mit dem Nutzer klären und `projekt.json` füllen.
 4. `CLAUDE.md` und `WEBSITE-DOKU.md` anlegen, dann Phase 1.
 

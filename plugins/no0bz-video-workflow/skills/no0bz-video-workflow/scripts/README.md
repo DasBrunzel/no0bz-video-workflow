@@ -13,7 +13,7 @@ ffmpeg und ffprobe müssen installiert sein. Der Projektordner ist der Ordner mi
 
 | Phase | Skript | Zweck |
 |---|---|---|
-| Start | `projekt_anlegen.py` | Ordner, Vorlagen und Skripte ins Projekt, Bildrate 24 oder 48 mit `--fps`, Film mit Dialog mit `--kurzfilm`, überschreibt nichts |
+| Start | `projekt_anlegen.py` | Ordner, Vorlagen und Skripte ins Projekt, Bildrate 24 oder 48 mit `--fps`, Film mit Dialog mit `--kurzfilm`, Lernlog für einen neuen Ansatz mit `--lernmodus`, überschreibt nichts |
 | 1 | `analyze_structure.py` | Pegel je Spur, Tempo, Versatz zwischen Mix und Stems |
 | 1 | `transcribe_regions.py` | Stellen mit Stimme finden und einzeln transkribieren (faster-whisper) |
 | 1 | `build_timeline.py` | Song-Zeitleiste aus `Timeline/sektionen.json` |
