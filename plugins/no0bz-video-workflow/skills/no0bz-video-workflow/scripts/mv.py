@@ -17,6 +17,7 @@ for _s in (sys.stdout, sys.stderr):
 VORGABEN = {
     "titel": "Musikvideo",
     "art": "musikvideo",
+    "lernmodus": False,
     "sprache": "de",
     "song": {"mix": None, "stems_ordner": None, "gesang": None, "drums": None, "dauer_s": None, "mix_versatz_s": 0.0},
     "raster": {"art": "phrasen", "bpm": None, "offset_s": 0.0, "schlaege": 4},

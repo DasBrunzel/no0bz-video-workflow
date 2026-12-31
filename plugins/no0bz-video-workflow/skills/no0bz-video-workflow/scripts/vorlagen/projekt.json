@@ -1,6 +1,7 @@
 {
  "titel": "{{TITEL}}",
  "art": "musikvideo",
+ "lernmodus": false,
  "sprache": "de",
  "song": {
   "mix": null,

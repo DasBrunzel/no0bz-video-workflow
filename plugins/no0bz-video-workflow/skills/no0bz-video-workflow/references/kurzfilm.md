@@ -2,7 +2,7 @@
 
 Beim Musikvideo gibt der Song Zeit und Gefühl vor. Beim Kurzfilm tragen Handlung, Dialog und Geräusche. Alles, was hier nicht steht, läuft wie in der `SKILL.md`: Set-Layout, Bildprompts, Checkliste, flaches Bild, Rendern, Clip-Abnahme, Farbe.
 
-Stand: neu. Der Ablauf stammt aus der Recherche und wurde noch mit keinem echten Film durchgespielt. Zeitwerte sind Startwerte und gehören in den Pilot.
+Stand: neu. Der Ablauf stammt aus der Recherche und wurde noch mit keinem echten Film durchgespielt. Zeitwerte sind Startwerte und gehören in den Pilot. Wer dabei auch einen neuen Ansatz testet, schaltet den Lernmodus ein (`lernmodus.md`).
 
 ## Was anders ist
 
